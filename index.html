@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「冒泡」（com.ericshpy.maogepao）隐私政策：说明应用如何处理通知内容、连接配置与本地历史。">
+  <meta name="robots" content="index,follow">
+  <title>冒泡 隐私政策 | Ericshp</title>
+  <style>
+    :root {
+      --bg: #f3f0e9;
+      --paper: #fffdf8;
+      --ink: #2f2a24;
+      --muted: #6f6558;
+      --line: #e3dacb;
+      --accent: #c9524c;
+      --accent-soft: #f8e9e5;
+      --code: #f1ece2;
+      --shadow: 0 18px 50px rgba(72, 58, 40, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(201, 82, 76, 0.07), transparent 32rem),
+        radial-gradient(circle at 88% 12%, rgba(143, 201, 162, 0.10), transparent 28rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+    .page {
+      width: min(920px, 100%);
+      margin: 0 auto;
+      padding: 44px 22px 80px;
+    }
+
+    .hero {
+      padding: 10px 2px 30px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    h1 {
+      margin: 12px 0 12px;
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    .lede {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.72);
+      color: var(--muted);
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    .summary {
+      position: relative;
+      margin: 30px 0 34px;
+      padding: 22px 24px;
+      border: 1px solid #f0d4cd;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fffaf7, var(--accent-soft));
+      box-shadow: var(--shadow);
+    }
+
+    .summary strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #8f3e3a;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+
+    .summary ul { margin: 0; padding-left: 1.25em; }
+    .summary li { margin: 5px 0; }
+
+    .toc {
+      margin: 0 0 34px;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.78);
+    }
+
+    .toc-title {
+      margin: 0 0 10px;
+      padding: 0;
+      border: 0;
+      font-size: 15px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 1.3em;
+      columns: 2;
+      column-gap: 34px;
+      font-size: 14.5px;
+    }
+
+    .toc li { break-inside: avoid; margin: 4px 0; }
+
+    section {
+      margin: 0 0 34px;
+      padding: 0 2px;
+    }
+
+    h2 {
+      margin: 42px 0 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 24px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    section:first-of-type h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+
+    h3 {
+      margin: 26px 0 8px;
+      font-size: 17.5px;
+      line-height: 1.5;
+    }
+
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 1.45em; }
+    li { margin: 5px 0; }
+
+    .table-wrap {
+      margin: 14px 0 18px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+
+    th {
+      background: #f8f4ec;
+      color: #51483d;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    td code, p code, li code {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--code);
+      color: #4a4035;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      word-break: break-word;
+    }
+
+    .note {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      background: #fff8f5;
+      color: #5a443e;
+      font-size: 14.5px;
+    }
+
+    .note strong { color: #8f3e3a; }
+
+    .footer {
+      margin-top: 50px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      justify-content: space-between;
+    }
+
+    .back-top { color: var(--muted); }
+
+    @media (max-width: 640px) {
+      .page { padding: 30px 16px 64px; }
+      .toc ol { columns: 1; }
+      th { white-space: normal; }
+      h2 { font-size: 21px; }
+      .summary, .toc { padding: 18px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .summary, .toc, .badge { box-shadow: none; }
+      a { color: inherit; text-decoration: none; }
+      .back-top { display: none; }
+      section { break-inside: avoid-page; }
+    }
+  </style>
+</head>
+<body>
+<main class="page" id="top">
+
+  <header class="hero">
+    <div class="eyebrow">冒泡 · 隐私政策</div>
+    <h1>冒泡隐私政策</h1>
+    <p class="lede">适用于 PICO 应用「冒泡」（包名：<code>com.ericshpy.maogepao</code>）。本政策说明应用如何处理通知内容、连接配置与本地历史。</p>
+    <div class="meta">
+      <span class="badge">生效日期：2026年12月8日</span>
+      <span class="badge">版本 1.0</span>
+      <span class="badge">开发者：Ericshp</span>
+    </div>
+  </header>
+
+  <aside class="summary">
+    <strong>先看重点</strong>
+    <ul>
+      <li>应用采用本地优先设计。通知内容与设置主要保存在你的设备本地，开发者不运营用于接收或存储这些内容的服务器。</li>
+      <li>应用没有账号体系，未接入广告、统计分析或第三方推送 SDK。</li>
+      <li>应用不申请通知使用权，不直接读取设备上的其他应用通知；通知内容由你自行配置的通知桥接服务通过 SSE 推送。</li>
+      <li>默认只连接本机回环地址 <code>127.0.0.1:8787</code>。如你把地址改为局域网或公网服务，数据会按该连接离开设备。</li>
+    </ul>
+  </aside>
+
+  <nav class="toc" aria-label="目录">
+    <h2 class="toc-title">目录</h2>
+    <ol>
+      <li><a href="#scope">适用范围与开发者信息</a></li>
+      <li><a href="#data">我们收集与处理的信息</a></li>
+      <li><a href="#permissions">权限与系统能力</a></li>
+      <li><a href="#purposes">处理目的与方式</a></li>
+      <li><a href="#storage">存储位置与保存期限</a></li>
+      <li><a href="#network">网络请求与数据外发</a></li>
+      <li><a href="#third-party">第三方 SDK 与共享</a></li>
+      <li><a href="#account">账号、广告与统计分析</a></li>
+      <li><a href="#rights">删除数据与撤回授权</a></li>
+      <li><a href="#minors">未成年人保护</a></li>
+      <li><a href="#security">数据安全</a></li>
+      <li><a href="#updates">政策更新</a></li>
+      <li><a href="#contact">联系我们</a></li>
+    </ol>
+  </nav>
+
+  <section id="scope">
+    <h2>1. 适用范围与开发者信息</h2>
+    <p>本政策由 Ericshp（个人开发者，以下简称“开发者”或“我们”）制定，适用于名为「冒泡」（英文名：Maogepao，包名：<code>com.ericshpy.maogepao</code>）的 PICO 应用及其后续版本。</p>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th>开发者 / 个人信息处理者</th><td>Ericshp（个人开发者）</td></tr>
+          <tr><th>应用名称</th><td>冒泡（Maogepao）</td></tr>
+          <tr><th>应用包名</th><td><code>com.ericshpy.maogepao</code></td></tr>
+          <tr><th>适用平台</th><td>PICO 应用（基于 Android）</td></tr>
+          <tr><th>联系邮箱</th><td><a href="mailto:ericshp.ych@gmail.com">ericshp.ych@gmail.com</a></td></tr>
+          <tr><th>政策版本</th><td>v1.0，2026年12月8日</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>本政策仅适用于「冒泡」应用本身，不适用于你自行部署的通知桥接服务、PICO 系统、应用商店、网络服务商或其他第三方服务。上述服务适用其各自的隐私政策或服务条款。</p>
+    <p>请在使用应用前阅读并理解本政策。如你不同意本政策，请停止使用并卸载应用。</p>
+  </section>
+
+  <section id="data">
+    <h2>2. 我们收集与处理的信息</h2>
+    <p>本应用采用本地优先的实现方式：通知内容与设置主要在你的设备本地处理。开发者不运营用于接收或存储这些内容的服务器。以下内容按应用的实际功能说明。</p>
+
+    <h3>2.1 信息类别</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>类别</th>
+            <th>具体内容</th>
+            <th>来源</th>
+            <th>是否上传至开发者服务器</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>通知内容</td>
+            <td>来源或应用名、标题、副标题、正文、通知时间、用于去重的标识</td>
+            <td>你配置的 SSE 服务推送</td>
+            <td>否</td>
+          </tr>
+          <tr>
+            <td>连接配置</td>
+            <td>SSE 主机名或 IP、端口、可选的 Token</td>
+            <td>你在应用设置中填写</td>
+            <td>否；Token 会发送至你配置的 SSE 地址</td>
+          </tr>
+          <tr>
+            <td>本地偏好</td>
+            <td>选中的宠物皮肤、通知权限提示状态、最后已读时间</td>
+            <td>应用在本地生成或记录</td>
+            <td>否</td>
+          </tr>
+          <tr>
+            <td>通知历史</td>
+            <td>最多 200 条上述通知内容</td>
+            <td>应用在本地生成</td>
+            <td>否</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.2 通知内容</h3>
+    <p>应用通过 SSE（Server-Sent Events）接收你配置的通知桥接服务推送的 JSON 消息，并提取来源、应用名、标题、副标题、正文、时间和去重标识。应用会将其中最多 200 条保存在本地历史中，并在应用内气泡、历史列表以及系统通知中展示。</p>
+    <p>通知内容可能包含个人信息或敏感信息，例如联系人的消息、工作内容、验证码或其他你不希望公开的信息。是否包含这些信息取决于通知来源和具体内容，开发者无法预先判断。请谨慎在公共环境、共享设备或锁屏界面上展示通知。</p>
+
+    <h3>2.3 连接配置与本地偏好</h3>
+    <p>你可以在应用设置中填写 SSE 主机、端口和可选的 Token。应用会将这些配置保存在应用私有的 SharedPreferences 中，用于建立连接、重连以及向你配置的服务发送请求。Token 由你自行提供；如果你不填写，请求中不会携带 Token。</p>
+    <p>应用还会在本地记录选中的宠物皮肤、通知权限提示是否已关闭以及最后已读时间，用于恢复界面状态和计算未读数量。</p>
+
+    <h3>2.4 应用不申请、也不主动读取的信息</h3>
+    <p>应用未声明 <code>NotificationListenerService</code>，未申请通知使用权，因此不会直接读取设备上的其他应用通知或系统通知列表。应用未申请或读取位置、相机、麦克风、通讯录、短信、通话记录、日历、健康数据、相册或文件、设备标识符（如 IMEI、OAID、MAC 地址）等信息，也没有获取已安装应用列表的代码逻辑。</p>
+    <div class="note"><strong>说明：</strong>通知监听与应用发布通知是两件不同的事。应用只在你授权后发布系统通知，并不通过通知使用权读取其他应用的通知。通知内容来自你自行配置的桥接服务。</div>
+  </section>
+
+  <section id="permissions">
+    <h2>3. 权限与系统能力</h2>
+    <p>应用在 Android 清单中声明以下权限。除通知权限外，其余为普通权限，由系统在安装或运行时管理，不需要用户逐项弹窗授权。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>权限</th>
+            <th>类型</th>
+            <th>用途</th>
+            <th>拒绝或关闭后的影响</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>INTERNET</code></td>
+            <td>普通权限</td>
+            <td>连接你配置的 SSE 地址，接收通知事件</td>
+            <td>无法接收通知，核心功能不可用</td>
+          </tr>
+          <tr>
+            <td><code>POST_NOTIFICATIONS</code></td>
+            <td>运行时权限</td>
+            <td>在应用处于后台时，将新消息发布为系统通知</td>
+            <td>可能收不到系统通知提醒；应用内展示与本地历史通常仍可工作</td>
+          </tr>
+          <tr>
+            <td><code>FOREGROUND_SERVICE</code></td>
+            <td>普通权限</td>
+            <td>运行前台服务，保持连接和通知接收</td>
+            <td>后台连接可能被系统中断</td>
+          </tr>
+          <tr>
+            <td><code>FOREGROUND_SERVICE_DATA_SYNC</code></td>
+            <td>普通权限</td>
+            <td>声明前台服务的数据同步类型</td>
+            <td>可能无法以数据同步类型在后台持续运行</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>前台服务运行期间，系统会显示一条低优先级常驻通知，说明应用正在后台保持通知连接。该通知不计入消息未读数。</p>
+    <p>应用未申请通知使用权、存储或媒体权限、位置权限、相机、麦克风、通讯录、短信、通话记录、日历、健康、后台定位等权限。</p>
+  </section>
+
+  <section id="purposes">
+    <h2>4. 处理目的与方式</h2>
+    <p>应用处理上述信息的目的仅限于实现以下功能：</p>
+    <ul>
+      <li>在桌面宠物、气泡和历史列表中展示你收到的通知；</li>
+      <li>在你授权后，将通知发布为系统通知，并在应用回到前台时清除系统通知；</li>
+      <li>计算未读数量和角标；</li>
+      <li>维持 SSE 连接、断线重连以及展示连接状态；</li>
+      <li>记住你的皮肤选择、连接配置和界面偏好。</li>
+    </ul>
+    <p>应用不会将通知内容用于广告投放、用户画像、信用评估、定向推荐或其他与上述功能无关的用途，也没有账号体系或登录功能。</p>
+  </section>
+
+  <section id="storage">
+    <h2>5. 存储位置与保存期限</h2>
+    <p>应用不运营开发者服务器或云端数据库。除你配置的外部 SSE 服务外，通知内容与配置只保存在你的设备上。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>数据</th>
+            <th>存储位置</th>
+            <th>保存期限</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>通知历史</td>
+            <td>应用私有文件 <code>filesDir/notification_history.json</code></td>
+            <td>最多 200 条；超过后丢弃最旧记录。不会按时间自动过期，保留至你删除、清除应用数据或卸载应用。</td>
+          </tr>
+          <tr>
+            <td>连接配置与本地偏好</td>
+            <td>应用私有 SharedPreferences（<code>notification_pet</code>）</td>
+            <td>保留至你修改、清除应用数据或卸载应用。</td>
+          </tr>
+          <tr>
+            <td>SSE Token</td>
+            <td>同上，以明文形式保存在应用私有存储中</td>
+            <td>保留至你修改、清空、清除应用数据或卸载应用。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>通知历史与应用私有存储受 Android 应用沙箱保护，其他普通应用通常无法直接读取。但应用未对历史文件或 Token 做额外的加密处理；在设备被调试、被 root 或系统备份等情况下，数据可能被访问。</p>
+    <div class="note"><strong>系统备份说明：</strong>如果设备开启了 Android 云备份或换机迁移，系统可能按设备厂商和账号的备份策略，将应用私有数据（包括通知历史与连接配置）纳入备份。该备份由操作系统、设备厂商和你的账号设置控制，开发者不运营该备份服务。你可以在系统设置中关闭备份或恢复；已产生的备份副本需通过对应备份服务删除。</div>
+  </section>
+
+  <section id="network">
+    <h2>6. 网络请求与数据外发</h2>
+    <p>在应用自身代码层面，应用只主动发起一种网络请求：向你在设置中配置的 SSE 地址发起 HTTP GET 长连接，用于接收通知事件。</p>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th>请求方式</th><td><code>GET http://{host}:{port}/events</code>，可携带 <code>?token=...</code></td></tr>
+          <tr><th>默认地址</th><td><code>127.0.0.1:8787</code>（设备本机回环地址）</td></tr>
+          <tr><th>发送内容</th><td>请求行、Host、<code>Accept: text/event-stream</code>、<code>Cache-Control: no-cache</code>；如设置了 Token，Token 作为查询参数发送</td></tr>
+          <tr><th>接收内容</th><td>SSE 推送的通知 JSON，包括来源、应用名、标题、副标题、正文、时间、去重标识等</td></tr>
+          <tr><th>是否上传历史或设备标识</th><td>否。应用自身代码不会把本地历史、设备标识或通讯录上传给开发者或第三方服务</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.1 本地回环地址与外部地址</h3>
+    <p>默认的 <code>127.0.0.1</code> 是设备本机回环地址。默认配置下，应用只连接本机或你自行建立的本地端口转发，不会主动向开发者或第三方服务器发送数据。如果你的桥接服务运行在电脑上，通常需要你自行配置端口转发或隧道，具体方式由你的部署环境决定。</p>
+    <p>如果你把 SSE 地址改为局域网 IP、公网 IP 或域名，连接会离开设备。该地址的运营者可能看到你的 IP 地址、连接时间和请求中的 Token，并向应用推送通知内容。请只连接你信任的桥接服务，不要在不可信网络中暴露包含敏感信息的通知。</p>
+
+    <h3>6.2 传输安全</h3>
+    <p>当前版本使用 HTTP 明文传输，未启用 HTTPS；Token 通过查询参数传递。明文传输可能被同一网络中的第三方截获或篡改。请勿将重要密码、账号口令或长期有效的敏感凭据用作 Token，并尽量在可信网络或本地回环环境中使用。</p>
+
+    <h3>6.3 通知桥接服务</h3>
+    <p>通知桥接服务是独立于本应用的软件，可能运行在你的电脑或其他设备上。它如何读取、处理、存储和传输通知，由你或该服务的部署者控制，不属于本应用的功能范围，也不受本政策约束。请同时查看你使用的桥接服务的说明和隐私政策。</p>
+    <p>除上述 SSE 请求外，应用代码中未发现其他外发网络请求，也没有远程配置、第三方推送、广告或统计分析请求。</p>
+  </section>
+
+  <section id="third-party">
+    <h2>7. 第三方 SDK 与共享</h2>
+    <p>应用未接入广告、统计分析、账号登录、第三方推送或崩溃上报 SDK。应用运行依赖以下基础库或平台组件：</p>
+    <ul>
+      <li>AndroidX 基础库：用于应用兼容性、界面和系统能力；</li>
+      <li>PICO Spatial SDK：用于 PICO 空间应用的界面渲染、窗口容器和平台能力。</li>
+    </ul>
+    <p>这些基础库或平台组件用于提供应用功能。它们是否处理设备信息或使用数据，取决于其提供方和平台政策；如涉及 PICO 平台或应用市场自身的数据处理，适用 PICO 平台、设备厂商或应用商店的隐私政策。</p>
+    <p>开发者不会出售、出租或向第三方共享你的通知内容，因为开发者不运营接收这些内容的服务器，也无法远程访问你设备上的通知历史。以下情况除外：</p>
+    <ul>
+      <li>你主动将 SSE 地址配置为第三方或你自行部署的服务，数据会按该连接传输；</li>
+      <li>操作系统、设备厂商、应用商店或 PICO 平台依据其自身规则处理安装、运行或平台数据；</li>
+      <li>法律法规要求或有权机关依法要求提供，且开发者在其实际掌握范围内负有配合义务。</li>
+    </ul>
+  </section>
+
+  <section id="account">
+    <h2>8. 账号、广告与统计分析</h2>
+    <p>应用没有账号体系，不需要注册或登录；没有广告；没有统计分析、埋点或用户画像；没有个性化推荐或定向推送。应用不会为了营销目的联系你。</p>
+    <p>应用商店或 PICO 平台可能统计应用安装、崩溃或使用情况，这些数据由平台按其隐私政策处理，开发者可能在平台后台看到汇总结果，但无法通过应用代码获取你的通知内容。</p>
+  </section>
+
+  <section id="rights">
+    <h2>9. 你的权利：删除数据与撤回授权</h2>
+    <p>由于数据主要保存在你的设备本地，你可以直接通过以下方式管理、删除数据或停止处理：</p>
+    <ol>
+      <li><strong>删除通知历史：</strong>打开应用的通知历史页面，选择单条或“全选”，然后点击“删除所选”。删除后，本地历史文件会同步更新。</li>
+      <li><strong>修改或清除连接配置：</strong>在宠物界面打开设置，修改 SSE 主机、端口或 Token 后保存；将 Token 清空并保存，可以删除已保存的 Token。</li>
+      <li><strong>清除全部本地数据：</strong>在系统设置中找到「冒泡」，进入应用存储并选择“清除数据”，或卸载应用。此操作会删除通知历史、连接配置、Token、皮肤选择和已读状态。</li>
+      <li><strong>撤回通知授权：</strong>在系统设置的通知权限中关闭「冒泡」的通知权限。关闭后应用不再发布系统通知，但可能继续在后台接收并本地记录通知；如需完全停止，请清除应用数据、卸载应用或在系统设置中强制停止应用。</li>
+      <li><strong>删除备份副本：</strong>如果你开启过系统云备份或换机迁移，已备份的数据需通过对应备份服务或账号设置删除。</li>
+    </ol>
+    <p>开发者不运营存储通知内容的服务器，因此无法远程查看或删除你设备上的通知历史。如你在操作中遇到困难，可以通过下方邮箱联系，我们会根据实际情况提供指引。</p>
+    <p>你可以随时停止使用应用。停止使用并清除应用数据或卸载应用后，应用将不再处理你的本地数据；系统备份、平台日志等由第三方控制的数据，需按相应服务的规则处理。</p>
+  </section>
+
+  <section id="minors">
+    <h2>10. 未成年人保护</h2>
+    <p>本应用不是专门面向未满 14 周岁儿童设计的产品，没有账号、广告、付费或社交功能。未成年人应在监护人指导下使用本应用；监护人应合理管理设备、通知来源和通知权限，避免未成年人接触不适宜的内容。</p>
+    <p>如果监护人认为应用处理了儿童的个人信息，或对未成年人的数据有疑问，请通过本政策末尾的邮箱联系我们。我们会在核实情况后，根据实际能力和适用法律协助处理。</p>
+  </section>
+
+  <section id="security">
+    <h2>11. 数据安全</h2>
+    <p>应用使用 Android 应用私有目录保存通知历史和配置，依赖系统沙箱限制其他普通应用访问。应用未对通知历史或 Token 进行额外加密；当前版本使用 HTTP 明文传输，存在被同一网络中的第三方截获的风险。</p>
+    <p>请采取以下措施保护你的信息：为设备设置锁屏密码；不要在不可信网络中把 SSE 地址暴露给外部主机；不要使用重要账号密码作为 Token；定期在应用内删除不需要的通知历史；在共享设备上谨慎展示通知内容。</p>
+    <p>由于开发者不运营数据服务器，开发者无法提供服务器侧的访问日志、备份或远程删除服务。如发生设备丢失或数据泄露，请及时在系统设置中清除应用数据、撤销通知权限或卸载应用。</p>
+  </section>
+
+  <section id="updates">
+    <h2>12. 政策更新</h2>
+    <p>我们可能因功能变化、法律法规或平台要求更新本政策。更新后的政策会发布在本页面，并更新页面顶部的生效日期和版本号。</p>
+    <p>如果更新涉及处理目的、信息类型、共享方式等重大变化，我们会在页面显著位置说明；如适用法律要求，我们会再次征得你的同意。建议你定期查看本页面，了解最新的隐私说明。</p>
+  </section>
+
+  <section id="contact">
+    <h2>13. 联系我们</h2>
+    <p>如你对本政策、应用的数据处理方式有疑问、意见或投诉，或需要协助删除本地数据，请通过以下方式联系开发者：</p>
+    <ul>
+      <li>开发者：Ericshp（个人开发者）</li>
+      <li>联系邮箱：<a href="mailto:ericshp.ych@gmail.com">ericshp.ych@gmail.com</a></li>
+      <li>应用名称：冒泡</li>
+      <li>应用包名：<code>com.ericshpy.maogepao</code></li>
+    </ul>
+    <p>我们会尽合理努力回复你的问题。由于这是个人开发项目，可能无法承诺固定的响应时限，请理解和耐心等待。</p>
+  </section>
+
+  <footer class="footer">
+    <span>最后更新：2026年12月8日 · 版本 1.0</span>
+    <a class="back-top" href="#top">返回顶部</a>
+  </footer>
+
+</main>
+</body>
+</html>
